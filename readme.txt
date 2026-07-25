@@ -39,7 +39,7 @@ Obydullah Restaurant is a modern, elegant WordPress theme crafted specifically f
 == Recommended Plugins ==
 
 * Contact Form 7 – for adding contact forms
-* Obydullah Restaurant Core – for additional custom post types and shortcodes
+* [Obydullah Restaurant Core](https://wordpress.org/plugins/obydullah-restaurant-core/) – for additional custom post types and shortcodes
 
 == Customization ==
 

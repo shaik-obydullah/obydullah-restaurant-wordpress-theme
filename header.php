@@ -38,35 +38,21 @@
             </div>
 
             <!-- Desktop Navigation (center column) -->
-            <nav class="nav nav--desktop" id="desktopNav" aria-label="Main navigation">
+            <nav class="nav nav--desktop" id="desktopNav" aria-label="<?php esc_attr_e( 'Main navigation', 'obydullah-restaurant' ); ?>">
                 <?php
-                    $menu_locations = get_nav_menu_locations();
-
-                    if ( isset( $menu_locations['obirc_primary'] ) ) {
-                        $menu = wp_get_nav_menu_object( $menu_locations['obirc_primary'] );
-
-                        if ( $menu && ! is_wp_error( $menu ) ) {
-                            $menu_items = wp_get_nav_menu_items( $menu->term_id );
-
-                            if ( $menu_items ) {
-                                echo '<ul class="nav__list">';
-                                foreach ( $menu_items as $item ) {
-                                    echo '<li class="nav__item">';
-                                    echo '<a href="' . esc_url( $item->url ) . '" class="nav__link">';
-                                    echo esc_html( $item->title );
-                                    echo '</a>';
-                                    echo '</li>';
-                                }
-                                echo '</ul>';
-                            }
-                        }
-                    }
+                wp_nav_menu( array(
+                    'theme_location' => 'obirc_primary',
+                    'container'      => false,
+                    'menu_class'     => 'nav__list',
+                    'fallback_cb'    => false,
+                    'walker'         => new Obirc_Nav_Walker(),
+                ) );
                 ?>
             </nav>
 
             <!-- Hamburger Toggle Button (right column, mobile only) -->
             <div class="header__hamburger-area">
-                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false"
+                <button class="hamburger" id="hamburgerBtn" aria-label="<?php esc_attr_e( 'Toggle navigation menu', 'obydullah-restaurant' ); ?>" aria-expanded="false"
                     type="button">
                     <span class="hamburger__line"></span>
                     <span class="hamburger__line"></span>
@@ -78,29 +64,15 @@
         <!-- Mobile Navigation Overlay -->
         <div class="mobile-nav" id="mobileNav" aria-hidden="true">
             <div class="mobile-nav__backdrop"></div>
-            <nav class="mobile-nav__panel" aria-label="Mobile navigation">
+            <nav class="mobile-nav__panel" aria-label="<?php esc_attr_e( 'Mobile navigation', 'obydullah-restaurant' ); ?>">
                 <?php
-                $menu_locations = get_nav_menu_locations();
-
-                if ( isset( $menu_locations['obirc_primary'] ) ) {
-                    $menu = wp_get_nav_menu_object( $menu_locations['obirc_primary'] );
-
-                    if ( $menu && ! is_wp_error( $menu ) ) {
-                        $menu_items = wp_get_nav_menu_items( $menu->term_id );
-
-                        if ( $menu_items ) {
-                            echo '<ul class="mobile-nav__list">';
-                            foreach ( $menu_items as $item ) {
-                                echo '<li class="mobile-nav__item">';
-                                echo '<a href="' . esc_url( $item->url ) . '" class="mobile-nav__link">';
-                                echo esc_html( $item->title );
-                                echo '</a>';
-                                echo '</li>';
-                            }
-                            echo '</ul>';
-                        }
-                    }
-                }
+                wp_nav_menu( array(
+                    'theme_location' => 'obirc_primary',
+                    'container'      => false,
+                    'menu_class'     => 'mobile-nav__list',
+                    'fallback_cb'    => false,
+                    'walker'         => new Obirc_Mobile_Nav_Walker(),
+                ) );
                 ?>
 
                 <!-- Mobile Contact Info -->

@@ -16,7 +16,7 @@ get_header(); ?>
                         <?php the_title(); ?>
                     </h1>
                 </header>
-                <div class="page-default__content">
+                <div class="page-default__content entry-content">
                     <?php the_content(); ?>
                     <?php
                     wp_link_pages( array(

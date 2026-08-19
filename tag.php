@@ -19,7 +19,7 @@ get_header(); ?>
                 ?>
             </h1>
             <?php if ( tag_description() ) : ?>
-            <div class="archive-description"><?php echo tag_description(); ?></div>
+            <div class="archive-description"><?php echo wp_kses_post( tag_description() ); ?></div>
             <?php endif; ?>
         </header>
 

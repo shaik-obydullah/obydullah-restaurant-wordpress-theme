@@ -11,7 +11,7 @@ if ( defined( 'OBIRC_VERSION' ) ) {
     if ( $query->have_posts() ) :
 ?>
 
-<section class="slider" id="featuredSlider" aria-roledescription="carousel" aria-label="Featured dishes">
+<section class="slider" id="featuredSlider" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Featured dishes', 'obydullah-restaurant' ); ?>">
     <div class="slider__slides" id="sliderSlides">
         <?php
         $total = $query->post_count;
@@ -42,10 +42,10 @@ if ( defined( 'OBIRC_VERSION' ) ) {
     </div>
 
     <!-- Arrows -->
-    <button class="slider__arrow slider__arrow--left" id="sliderPrev" aria-label="Previous slide">
+    <button class="slider__arrow slider__arrow--left" id="sliderPrev" aria-label="<?php esc_attr_e( 'Previous slide', 'obydullah-restaurant' ); ?>">
         <i class="fa-solid fa-chevron-left"></i>
     </button>
-    <button class="slider__arrow slider__arrow--right" id="sliderNext" aria-label="Next slide">
+    <button class="slider__arrow slider__arrow--right" id="sliderNext" aria-label="<?php esc_attr_e( 'Next slide', 'obydullah-restaurant' ); ?>">
         <i class="fa-solid fa-chevron-right"></i>
     </button>
 
@@ -54,7 +54,7 @@ if ( defined( 'OBIRC_VERSION' ) ) {
         <?php for ( $d = 0; $d < $total; $d++ ) : ?>
         <button class="slider__dot <?php echo esc_attr( ( $d === 0 ) ? 'slider__dot--active' : '' ); ?>"
             data-slide="<?php echo esc_attr( $d ); ?>"
-            aria-label="<?php echo esc_attr( sprintf( 'Go to slide %d', $d + 1 ) ); ?>"></button>
+            aria-label="<?php echo esc_attr( sprintf( __( 'Go to slide %d', 'obydullah-restaurant' ), $d + 1 ) ); ?>"></button>
         <?php endfor; ?>
     </div>
 </section>

@@ -27,7 +27,7 @@ get_header(); ?>
                     </span>
                     <span class="single-post__author">
                         <i class="fa-regular fa-user"></i>
-                        <?php the_author(); ?>
+                        <?php echo esc_html( get_the_author() ); ?>
                     </span>
                     <?php if ( has_category() ) : ?>
                     <span class="single-post__categories">
@@ -44,7 +44,7 @@ get_header(); ?>
                 </div>
             </header>
 
-            <div class="single-post__content">
+            <div class="single-post__content entry-content">
                 <?php the_content(); ?>
             </div>
 
@@ -57,13 +57,13 @@ get_header(); ?>
         if ( $prev_post || $next_post ) : ?>
         <div class="single-post__navigation">
             <?php if ( $prev_post ) : ?>
-            <a href="<?php echo get_permalink( $prev_post->ID ); ?>" class="single-post__nav-link">
+            <a href="<?php echo esc_url( get_permalink( $prev_post->ID ) ); ?>" class="single-post__nav-link">
                 &laquo; <?php echo esc_html( $prev_post->post_title ); ?>
             </a>
             <?php endif; ?>
 
             <?php if ( $next_post ) : ?>
-            <a href="<?php echo get_permalink( $next_post->ID ); ?>" class="single-post__nav-link">
+            <a href="<?php echo esc_url( get_permalink( $next_post->ID ) ); ?>" class="single-post__nav-link">
                 <?php echo esc_html( $next_post->post_title ); ?> &raquo;
             </a>
             <?php endif; ?>

@@ -51,7 +51,7 @@ if ( empty( $kicker ) || empty( $title ) || empty( $chef ) || empty( $phil ) || 
 
                 <div class="about-page__slider">
                     <div class="event-slider" id="eventSlider" aria-roledescription="carousel"
-                        aria-label="Restaurant events">
+                        aria-label="<?php esc_attr_e( 'Restaurant events', 'obydullah-restaurant' ); ?>">
                         <div class="event-slider__slides" id="eventSlides">
                             <?php $i = 0; foreach ( $slides as $slide ) : ?>
                             <div class="event-slider__slide <?php echo esc_attr( $i === 0 ? 'event-slider__slide--active' : '' ); ?>"
@@ -69,9 +69,9 @@ if ( empty( $kicker ) || empty( $title ) || empty( $chef ) || empty( $phil ) || 
                         </div>
 
                         <button class="event-slider__arrow event-slider__arrow--left" id="eventPrev"
-                            aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+                            aria-label="<?php esc_attr_e( 'Previous slide', 'obydullah-restaurant' ); ?>"><i class="fa-solid fa-chevron-left"></i></button>
                         <button class="event-slider__arrow event-slider__arrow--right" id="eventNext"
-                            aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+                            aria-label="<?php esc_attr_e( 'Next slide', 'obydullah-restaurant' ); ?>"><i class="fa-solid fa-chevron-right"></i></button>
 
                         <div class="event-slider__dots" id="eventDots" aria-hidden="true">
                             <?php for ( $j = 0; $j < count( $slides ); $j++ ) : ?>

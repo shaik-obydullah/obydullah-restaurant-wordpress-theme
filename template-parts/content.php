@@ -10,7 +10,7 @@
 
     <?php if ( has_post_thumbnail() ) : ?>
     <div class="post-item__thumbnail">
-        <a href="<?php the_permalink(); ?>">
+        <a href="<?php echo esc_url( get_the_permalink() ); ?>">
             <?php the_post_thumbnail( 'medium_large' ); ?>
         </a>
     </div>
@@ -27,7 +27,7 @@
                 </span>
                 <span class="post-item__author">
                     <i class="fa-regular fa-user"></i>
-                    <?php the_author(); ?>
+                    <?php echo esc_html( get_the_author() ); ?>
                 </span>
                 <?php if ( has_category() ) : ?>
                 <span class="post-item__categories">
@@ -43,7 +43,7 @@
         </div>
 
         <footer class="post-item__footer">
-            <a href="<?php the_permalink(); ?>" class="post-item__read-more">
+            <a href="<?php echo esc_url( get_the_permalink() ); ?>" class="post-item__read-more">
                 <?php esc_html_e( 'Read More', 'obydullah-restaurant' ); ?>
                 <i class="fa-solid fa-arrow-right"></i>
             </a>

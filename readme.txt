@@ -3,9 +3,9 @@ Author URI: https://obydullah.com
 Contributors: obydullah
 Tags: restaurant, food, cafe, modern, responsive
 Requires at least: 6.2
-Tested up to: 7.0.2
+Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,31 @@ Appearance → Customize → Contact Info
 This section allows you to update your restaurant's address, phone number, and Opening Hours.
 
 == Changelog ==
+
+= 1.0.7 =
+* Theme Review compliance: address all WordPress.org theme review feedback.
+* Front page now respects Settings > Reading for static page and blog posts index.
+* Navigation menu uses wp_nav_menu() with custom BEM walkers for full support.
+* Admin notice dismissal now persists across page refreshes via user meta.
+* Removed booking form and AJAX JavaScript (plugin territory).
+* Added load_theme_textdomain() for full translation support.
+* Improved output escaping: esc_url() on permalinks, esc_html() on author names, wp_kses_post() on tag descriptions.
+* Wrapped the_content() in entry-content divs for block editor compatibility.
+* All aria-label attributes are now translatable.
+* Replaced date() with wp_date() to respect site timezone settings.
+* Fixed "Tested up to" header to use major version format only.
+* Removed unused obirc-booking.js file.
+* Improved mobile navigation and documentation.
+* Updated core plugin integration.
+
+= 1.0.6 =
+* Added custom logo support.
+* Refactored mobile navigation and fixed accessibility.
+* Updated documentation and plugin references.
+* Removed WooCommerce support.
+* Added POT file for translations.
+* Updated Font Awesome to 7.3.0.
+* Fixed content title and navigation per WordPress guidelines.
 
 = 1.0.5 =
 * Logo support

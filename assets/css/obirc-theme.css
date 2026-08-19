@@ -1,7 +1,7 @@
 /*!
  * =================================================================
  * Theme Name: Obydullah Restaurant
- * Version: 1.0.5
+ * Version: 1.0.7
  * Author: Shaik Obydullah
  * Author URI: https://obydullah.com
  * Purpose: Theme Stylesheet
@@ -101,6 +101,7 @@ body.nav--open .header__logo {
   align-items: center;
   justify-self: start;
   z-index: 1002;
+  width: 20%;
 }
 
 .header__hamburger-area {
@@ -167,6 +168,13 @@ body.nav--open .custom-logo-link {
 .nav--desktop {
   display: none;
   justify-self: center;
+  width: 80%;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.nav--desktop::-webkit-scrollbar {
+  display: none;
 }
 
 .nav__list {
@@ -176,6 +184,11 @@ body.nav--open .custom-logo-link {
   list-style: none;
   margin: 0;
   padding: 0;
+  scrollbar-width: none;
+}
+
+.nav__list::-webkit-scrollbar {
+  display: none;
 }
 
 .nav__link {

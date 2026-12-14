@@ -1,9 +1,124 @@
 {
-  "version": 1,
-  "settings": {
-    "layout": {
-      "contentSize": "800px",
-      "wideSize": "1200px"
-    }
-  }
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1200px"
+		},
+		"spacing": {
+			"units": ["px", "em", "rem", "%", "vw", "vh"]
+		},
+		"color": {
+			"palette": [
+				{ "slug": "base", "color": "#faf7f2", "name": "Base" },
+				{ "slug": "surface", "color": "#ffffff", "name": "Surface" },
+				{ "slug": "contrast", "color": "#1a1a1a", "name": "Contrast" },
+				{ "slug": "muted", "color": "#6b6b6b", "name": "Muted" },
+				{ "slug": "accent", "color": "#b68a4b", "name": "Accent" },
+				{ "slug": "accent-dark", "color": "#8f6830", "name": "Accent Dark" },
+				{ "slug": "border", "color": "#e7e1d8", "name": "Border" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "serif",
+					"fontFamily": "Georgia, 'Times New Roman', serif",
+					"name": "Serif"
+				},
+				{
+					"slug": "sans",
+					"fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+					"name": "Sans"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "0.9rem", "name": "Small" },
+				{ "slug": "medium", "size": "1.05rem", "name": "Medium" },
+				{ "slug": "large", "size": "1.5rem", "name": "Large" },
+				{ "slug": "x-large", "size": "2.4rem", "name": "Extra Large" },
+				{ "slug": "xx-large", "size": "3.5rem", "name": "Huge" }
+			]
+		}
+	},
+	"styles": {
+		"spacing": {
+			"blockGap": "0px"
+		},
+		"color": {
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--contrast)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--serif)",
+			"fontSize": "17px",
+			"lineHeight": "1.7"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var(--wp--preset--color--accent-dark)" },
+				"typography": { "textDecoration": "none" }
+			},
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--serif)",
+					"fontWeight": "700",
+					"lineHeight": "1.2"
+				},
+				"color": { "text": "var(--wp--preset--color--contrast)" }
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--accent)",
+					"text": "#ffffff"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--sans)",
+					"fontSize": "0.88rem",
+					"fontWeight": "700",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.08em"
+				},
+				"border": {
+					"radius": "4px"
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": { "fontSize": "1.6rem", "fontWeight": "700" },
+				"elements": {
+					"link": { "color": { "text": "#ffffff" }, "typography": { "textDecoration": "none" } }
+				}
+			},
+			"core/navigation": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--sans)",
+					"fontSize": "0.84rem",
+					"fontWeight": "600",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.08em"
+				},
+				"color": { "text": "#f2eee8" }
+			}
+		}
+	},
+	"customTemplates": [
+		{
+			"name": "page-about",
+			"title": "About (Restaurant)",
+			"postTypes": ["page"]
+		},
+		{
+			"name": "page-contact",
+			"title": "Contact (Restaurant)",
+			"postTypes": ["page"]
+		}
+	],
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	]
 }

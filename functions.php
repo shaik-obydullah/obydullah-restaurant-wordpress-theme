@@ -1,322 +1,234 @@
 <?php
-/*
- * =================================================================
- * Theme Name: Obydullah Restaurant
- * Version: 1.0.7
- * Author: Shaik Obydullah
- * Author URI: https://obydullah.com
- * Purpose: Obydullah Restaurant Theme Functions
- * =================================================================
+/**
+ * Obydullah Restaurant functions and definitions.
+ *
+ * @package Obydullah_Restaurant
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'OBYDULLAH_RESTAURANT_VERSION', '1.0.0' );
 
 /**
- * INDEX
- * 1. Navigation Walker
- * 2. Assets
- * 3. Theme Setup
- * 4. Sidebar / Widget Area
- * 5. Customizer Settings
- * 6. Admin Notice
+ * Sets up theme defaults and registers support for WordPress features.
  */
+function obydullah_restaurant_setup() {
+	load_theme_textdomain( 'obydullah-restaurant', get_template_directory() . '/languages' );
 
-/* ======================================================
-   1. Navigation Walker
-====================================================== */
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'editor-styles' );
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'html5', array( 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'search-form' ) );
 
-class Obirc_Nav_Walker extends Walker_Nav_Menu {
+	add_editor_style( 'assets/css/main.css' );
 
-    public function start_lvl( &$output, $depth = 0, $args = null ) {
-        $output .= '<ul class="sub-menu">';
-    }
+	register_nav_menus(
+		array(
+			'primary' => __( 'Primary Menu', 'obydullah-restaurant' ),
+			'footer'  => __( 'Footer Menu', 'obydullah-restaurant' ),
+		)
+	);
+}
+add_action( 'after_setup_theme', 'obydullah_restaurant_setup' );
 
-    public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
-        $classes   = empty( $item->classes ) ? array() : (array) $item->classes;
-        $is_active = in_array( 'current-menu-item', $classes, true );
-        $li_class  = 'nav__item';
-        if ( $depth > 0 ) {
-            $li_class = 'nav__item nav__item--sub';
-        }
+/**
+ * Enqueue scripts and styles.
+ */
+function obydullah_restaurant_scripts() {
+	wp_enqueue_style(
+		'obydullah-restaurant-style',
+		get_stylesheet_uri(),
+		array(),
+		OBYDULLAH_RESTAURANT_VERSION
+	);
 
-        $a_class = 'nav__link';
-        if ( $is_active ) {
-            $a_class .= ' nav__link--active';
-        }
+	wp_enqueue_style(
+		'obydullah-restaurant-main',
+		get_template_directory_uri() . '/assets/css/main.css',
+		array( 'obydullah-restaurant-style' ),
+		OBYDULLAH_RESTAURANT_VERSION
+	);
 
-        $output .= '<li class="' . esc_attr( $li_class ) . '">';
-        $output .= '<a href="' . esc_url( $item->url ) . '" class="' . esc_attr( $a_class ) . '">';
-        $output .= esc_html( $item->title );
-        $output .= '</a>';
-    }
+	wp_enqueue_script(
+		'obydullah-restaurant-main',
+		get_template_directory_uri() . '/assets/js/main.js',
+		array(),
+		OBYDULLAH_RESTAURANT_VERSION,
+		true
+	);
 
-    public function end_el( &$output, $item, $depth = 0, $args = null ) {
-        $output .= '</li>';
-    }
+	wp_localize_script(
+		'obydullah-restaurant-main',
+		'obydullahRestaurant',
+		array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'obirc_booking_nonce' ),
+			'i18n'    => array(
+				'sending' => __( 'Sending...', 'obydullah-restaurant' ),
+				'error'   => __( 'Something went wrong. Please try again.', 'obydullah-restaurant' ),
+			),
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'obydullah_restaurant_scripts' );
 
-    public function end_lvl( &$output, $depth = 0, $args = null ) {
-        $output .= '</ul>';
-    }
+/**
+ * Recommend the companion plugin.
+ */
+function obydullah_restaurant_plugin_notice() {
+	if ( ! current_user_can( 'install_plugins' ) || defined( 'OBIRC_VERSION' ) ) {
+		return;
+	}
+	$screen = get_current_screen();
+	if ( $screen && 'themes' !== $screen->id ) {
+		return;
+	}
+	?>
+	<div class="notice notice-info is-dismissible">
+		<p>
+			<?php
+			printf(
+				/* translators: %s: plugin name */
+				esc_html__( 'The %s plugin is recommended to unlock restaurant data features (hero, menu, reservations, etc.). The theme works without it.', 'obydullah-restaurant' ),
+				'<strong>' . esc_html__( 'Obydullah Restaurant Core', 'obydullah-restaurant' ) . '</strong>'
+			);
+			?>
+		</p>
+	</div>
+	<?php
+}
+add_action( 'admin_notices', 'obydullah_restaurant_plugin_notice' );
+
+/**
+ * Helper: check if companion plugin is active.
+ */
+function obydullah_restaurant_has_core() {
+	return defined( 'OBIRC_VERSION' );
 }
 
-class Obirc_Mobile_Nav_Walker extends Walker_Nav_Menu {
-
-    public function start_lvl( &$output, $depth = 0, $args = null ) {
-        $output .= '<ul class="mobile-nav__list mobile-nav__list--sub">';
-    }
-
-    public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
-        $classes   = empty( $item->classes ) ? array() : (array) $item->classes;
-        $is_active = in_array( 'current-menu-item', $classes, true );
-        $li_class  = 'mobile-nav__item';
-        if ( $depth > 0 ) {
-            $li_class = 'mobile-nav__item mobile-nav__item--sub';
-        }
-
-        $a_class = 'mobile-nav__link';
-        if ( $is_active ) {
-            $a_class .= ' mobile-nav__link--active';
-        }
-
-        $output .= '<li class="' . esc_attr( $li_class ) . '">';
-        $output .= '<a href="' . esc_url( $item->url ) . '" class="' . esc_attr( $a_class ) . '">';
-        $output .= esc_html( $item->title );
-        $output .= '</a>';
-    }
-
-    public function end_el( &$output, $item, $depth = 0, $args = null ) {
-        $output .= '</li>';
-    }
-
-    public function end_lvl( &$output, $depth = 0, $args = null ) {
-        $output .= '</ul>';
-    }
+/**
+ * Helper: get a single published post for a CPT.
+ */
+function obydullah_restaurant_get_single( $post_type ) {
+	$posts = get_posts(
+		array(
+			'post_type'      => $post_type,
+			'posts_per_page' => 1,
+			'post_status'    => 'publish',
+			'no_found_rows'  => true,
+		)
+	);
+	return ! empty( $posts ) ? $posts[0] : null;
 }
 
-/* ======================================================
-   2. Assets
-====================================================== */
-
-function obirc_assets() {
-
-    wp_enqueue_style(
-        'obirc-font-awesome',
-        get_template_directory_uri() . '/assets/vendor/fontawesome/css/all.min.css',
-        [],
-        '7.3.0'
-    );
-
-    wp_enqueue_style(
-        'obirc-google-fonts',
-        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap',
-        [],
-        null
-    );
-
-    wp_enqueue_style(
-        'obirc-base',
-        get_template_directory_uri() . '/assets/css/obirc-base.css',
-        [],
-        '1.0'
-    );
-
-    wp_enqueue_style(
-        'obirc-theme',
-        get_template_directory_uri() . '/assets/css/obirc-theme.css',
-        ['obirc-base'],
-        '1.0'
-    );
-
-    wp_enqueue_script(
-        'obirc-main',
-        get_template_directory_uri() . '/assets/js/obirc-main.js',
-        [],
-        '1.0',
-        true
-    );
+/**
+ * Helper: get meta with default.
+ */
+function obydullah_restaurant_meta( $post_id, $key, $default = '' ) {
+	$value = get_post_meta( $post_id, $key, true );
+	return ( '' === $value || null === $value ) ? $default : $value;
 }
-add_action('wp_enqueue_scripts', 'obirc_assets');
 
+/**
+ * Limit primary nav items to keep the header layout stable.
+ */
+function obydullah_restaurant_limit_primary_menu_items( $items, $args ) {
+	if ( empty( $args->theme_location ) || 'primary' !== $args->theme_location ) {
+		return $items;
+	}
 
-/* ======================================================
-   3. Theme Setup
-====================================================== */
-function obirc_setup() {
+	$top_level = array();
+	foreach ( $items as $item ) {
+		if ( empty( $item->menu_item_parent ) ) {
+			$top_level[] = $item;
+		}
+	}
+	if ( count( $top_level ) <= 10 ) {
+		return $items;
+	}
 
-    load_theme_textdomain( 'obydullah-restaurant', get_template_directory() . '/languages' );
+	$allowed_ids = array();
+	$count       = 0;
+	foreach ( $items as $item ) {
+		if ( empty( $item->menu_item_parent ) ) {
+			$count++;
+			if ( $count > 10 ) {
+				continue;
+			}
+		}
+		if ( ! empty( $item->menu_item_parent ) && ! in_array( (int) $item->menu_item_parent, $allowed_ids, true ) ) {
+			continue;
+		}
+		$allowed_ids[] = (int) $item->ID;
+	}
 
-    add_theme_support('title-tag');
-    add_theme_support('post-thumbnails');
-    add_theme_support('automatic-feed-links');
+	$filtered = array();
+	foreach ( $items as $item ) {
+		if ( in_array( (int) $item->ID, $allowed_ids, true ) ) {
+			$filtered[] = $item;
+		}
+	}
 
-    add_theme_support('wp-block-styles');
-    add_theme_support('responsive-embeds');
-    add_theme_support('align-wide');
+	$more                    = new stdClass();
+	$more->ID                = 0;
+	$more->db_id             = 0;
+	$more->menu_item_parent  = '0';
+	$more->object_id         = 0;
+	$more->object            = 'custom';
+	$more->type              = 'custom';
+	$more->type_label        = '';
+	$more->title             = '...';
+	$more->url               = '#';
+	$more->target            = '';
+	$more->attr_title        = '';
+	$more->description       = '';
+	$more->classes           = array( 'menu-item-more' );
+	$more->xfn               = '';
+	$more->menu_order        = 9999;
+	$filtered[]              = $more;
 
-    add_theme_support('html5', [
-        'search-form',
-        'comment-form',
-        'comment-list',
-        'gallery',
-        'caption',
-        'style',
-        'script'
-    ]);
-
-    register_nav_menus([
-        'obirc_primary' => __('Primary Menu', 'obydullah-restaurant'),
-    ]);
-
-    if ( ! isset( $GLOBALS['content_width'] ) ) {
-        $GLOBALS['content_width'] = 800;
-    }
-
-    add_theme_support( 'customize-selective-refresh-widgets' );
-
-    add_theme_support( 'custom-logo', array(
-        'height'      => 100,
-        'width'       => 400,
-        'flex-height' => true,
-        'flex-width'  => true,
-    ) );
+	return $filtered;
 }
-add_action('after_setup_theme', 'obirc_setup');
+add_filter( 'wp_nav_menu_objects', 'obydullah_restaurant_limit_primary_menu_items', 20, 2 );
 
+/**
+ * Limit navigation block items in header (FSE) to 10 + "...".
+ */
+function obydullah_restaurant_limit_block_navigation( $block_content, $block ) {
+	if ( empty( $block['blockName'] ) || 'core/navigation' !== $block['blockName'] ) {
+		return $block_content;
+	}
+	if ( strpos( $block_content, 'wp-block-navigation' ) === false ) {
+		return $block_content;
+	}
 
-/* ======================================================
-   4. Sidebar / Widget Area
-====================================================== */
-function obirc_widgets_init() {
+	// Count top-level navigation items.
+	if ( ! preg_match_all( '/<li\b[^>]*class="[^"]*\bwp-block-navigation-item\b[^"]*"[^>]*>.*?<\/li>/s', $block_content, $matches ) ) {
+		return $block_content;
+	}
+	if ( count( $matches[0] ) <= 10 ) {
+		return $block_content;
+	}
 
-    register_sidebar([
-        'name'          => __('Sidebar', 'obydullah-restaurant'),
-        'id'            => 'obirc-sidebar-1',
-        'description'   => __('Main sidebar area', 'obydullah-restaurant'),
-        'before_widget' => '<div class="widget">',
-        'after_widget'  => '</div>',
-        'before_title'  => '<h3 class="widget-title">',
-        'after_title'   => '</h3>',
-    ]);
+	$items      = $matches[0];
+	$kept       = array_slice( $items, 0, 10 );
+	$overflow   = array_slice( $items, 10 );
+	$more_item  = '<li class="wp-block-navigation-item menu-item-more"><span class="wp-block-navigation-item__content">...</span></li>';
+	$replaced   = $block_content;
+
+	foreach ( $overflow as $item ) {
+		$replaced = str_replace( $item, '', $replaced );
+	}
+	// Insert "..." after the 10th item.
+	$last_kept = $kept[9];
+	$replaced  = str_replace( $last_kept, $last_kept . $more_item, $replaced );
+
+	return $replaced;
 }
-add_action('widgets_init', 'obirc_widgets_init');
+add_filter( 'render_block', 'obydullah_restaurant_limit_block_navigation', 10, 2 );
 
-/* ======================================================
- *  5. Customizer Settings
- * ====================================================== */
-
-function obirc_customize_register($wp_customize) {
-
-    $wp_customize->add_section('obirc_contact_info', [
-        'title'    => __('Contact Info', 'obydullah-restaurant'),
-        'priority' => 30,
-    ]);
-
-    $wp_customize->add_setting('obirc_phone', [
-        'default'           => '',
-        'sanitize_callback' => 'sanitize_text_field',
-    ]);
-
-    $wp_customize->add_control('obirc_phone', [
-        'label'   => __('Phone Number', 'obydullah-restaurant'),
-        'section' => 'obirc_contact_info',
-        'type'    => 'text',
-    ]);
-
-    $wp_customize->add_setting('obirc_hours', [
-        'default'           => '',
-        'sanitize_callback' => 'sanitize_text_field',
-    ]);
-
-    $wp_customize->add_control('obirc_hours', [
-        'label'   => __('Opening Hours', 'obydullah-restaurant'),
-        'section' => 'obirc_contact_info',
-        'type'    => 'text',
-    ]);
-}
-add_action('customize_register', 'obirc_customize_register');
-
-
-/* ======================================================
- *  6. Admin Notice
- * ====================================================== */
-
-function obirc_admin_notice() {
-    $screen = get_current_screen();
-    if ( $screen && $screen->base !== 'themes' ) {
-        return;
-    }
-
-    $user_id = get_current_user_id();
-    if ( $user_id && get_user_meta( $user_id, 'obirc_notice_dismissed', true ) ) {
-        return;
-    }
-
-    $core_active = defined( 'OBIRC_VERSION' );
-    $cf7_active  = defined( 'WPCF7_VERSION' );
-
-    if ( $core_active && $cf7_active ) {
-        return;
-    }
-    ?>
-<div class="notice notice-info is-dismissible" id="obirc-admin-notice">
-    <p><strong><?php esc_html_e( 'Obydullah Restaurant Theme', 'obydullah-restaurant' ); ?></strong> —
-        <?php esc_html_e( 'For full functionality, we recommend installing the following plugins:', 'obydullah-restaurant' ); ?>
-    </p>
-    <ul style="list-style: disc; margin-left: 1.5em;">
-        <?php if ( ! $core_active ) : ?>
-        <li><strong><?php esc_html_e( 'Obydullah Restaurant Core', 'obydullah-restaurant' ); ?></strong> –
-            <?php esc_html_e( 'adds menu & testimonials management', 'obydullah-restaurant' ); ?></li>
-        <?php endif; ?>
-        <?php if ( ! $cf7_active ) : ?>
-        <li><strong><?php esc_html_e( 'Contact Form 7', 'obydullah-restaurant' ); ?></strong> –
-            <?php esc_html_e( 'provides contact form support', 'obydullah-restaurant' ); ?></li>
-        <?php endif; ?>
-    </ul>
-    <p>
-        <a href="<?php echo esc_url( admin_url( 'plugin-install.php' ) ); ?>" class="button button-primary">
-            <?php esc_html_e( 'Go to Plugin Installer', 'obydullah-restaurant' ); ?>
-        </a>
-    </p>
-</div>
-<?php
-}
-add_action( 'admin_notices', 'obirc_admin_notice' );
-
-function obirc_dismiss_notice() {
-    check_ajax_referer( 'obirc_dismiss_notice_nonce', 'nonce' );
-    $user_id = get_current_user_id();
-    if ( $user_id ) {
-        update_user_meta( $user_id, 'obirc_notice_dismissed', true );
-    }
-    wp_send_json_success();
-}
-add_action( 'wp_ajax_obirc_dismiss_notice', 'obirc_dismiss_notice' );
-
-function obirc_admin_dismiss_script() {
-    $screen = get_current_screen();
-    if ( $screen && $screen->base !== 'themes' ) {
-        return;
-    }
-    ?>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var notice = document.getElementById('obirc-admin-notice');
-        if (!notice) return;
-        notice.addEventListener('click', function(e) {
-            if (e.target.classList.contains('notice-dismiss') || e.target.closest('.notice-dismiss')) {
-                var xhr = new XMLHttpRequest();
-                xhr.open('POST', '<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', true);
-                xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-                xhr.send('action=obirc_dismiss_notice&nonce=<?php echo esc_js( wp_create_nonce( 'obirc_dismiss_notice_nonce' ) ); ?>');
-            }
-        });
-    });
-    </script>
-    <?php
-}
-add_action( 'admin_notices', 'obirc_admin_dismiss_script' );
-
-function obirc_enqueue_comment_reply() {
-    if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
-        wp_enqueue_script( 'comment-reply' );
-    }
-}
-add_action( 'wp_enqueue_scripts', 'obirc_enqueue_comment_reply' );
+require_once get_template_directory() . '/inc/blocks.php';

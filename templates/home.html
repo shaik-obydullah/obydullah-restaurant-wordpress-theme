@@ -1,0 +1,64 @@
+<!-- wp:template-part {"slug":"header","tagName":"div"} /-->
+
+<!-- wp:group {"tagName":"main","className":"site-main","layout":{"type":"default"}} -->
+<main class="wp-block-group site-main">
+	<!-- wp:group {"className":"or-page-hero","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group or-page-hero">
+		<!-- wp:heading {"textAlign":"center","level":1,"className":"or-page-hero__title"} -->
+		<h1 class="wp-block-heading has-text-align-center or-page-hero__title">Blog</h1>
+		<!-- /wp:heading -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"className":"or-content-area","layout":{"type":"constrained","contentSize":"1200px"}} -->
+	<div class="wp-block-group or-content-area">
+		<!-- wp:columns {"className":"or-layout"} -->
+		<div class="wp-block-columns or-layout">
+			<!-- wp:column {"width":"66.66%"} -->
+			<div class="wp-block-column" style="flex-basis:66.66%">
+				<!-- wp:query {"queryId":2,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date"},"layout":{"type":"default"}} -->
+				<div class="wp-block-query">
+					<!-- wp:post-template -->
+						<!-- wp:group {"className":"or-post-card","layout":{"type":"default"}} -->
+						<div class="wp-block-group or-post-card">
+							<!-- wp:post-featured-image {"isLink":true,"height":"360px"} /-->
+							<!-- wp:group {"className":"or-post-card__body","layout":{"type":"constrained"}} -->
+							<div class="wp-block-group or-post-card__body">
+								<!-- wp:post-date {"className":"or-post-card__meta"} /-->
+								<!-- wp:post-title {"isLink":true,"className":"or-post-card__title"} /-->
+								<!-- wp:post-excerpt {"moreText":"Read More"} /-->
+							</div>
+							<!-- /wp:group -->
+						</div>
+						<!-- /wp:group -->
+					<!-- /wp:post-template -->
+					<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+						<!-- wp:query-pagination-previous /-->
+						<!-- wp:query-pagination-numbers /-->
+						<!-- wp:query-pagination-next /-->
+					<!-- /wp:query-pagination -->
+					<!-- wp:query-no-results -->
+						<!-- wp:paragraph {"className":"or-empty-note"} --><p class="or-empty-note">No posts found.</p><!-- /wp:paragraph -->
+					<!-- /wp:query-no-results -->
+				</div>
+				<!-- /wp:query -->
+			</div>
+			<!-- /wp:column -->
+			<!-- wp:column {"width":"33.33%"} -->
+			<div class="wp-block-column" style="flex-basis:33.33%">
+				<!-- wp:group {"className":"widget","layout":{"type":"constrained"}} -->
+				<div class="wp-block-group widget"><!-- wp:heading {"level":3,"className":"widget-title"} --><h3 class="wp-block-heading widget-title">Search</h3><!-- /wp:heading --><!-- wp:search {"label":"Search","showLabel":false,"buttonText":"Search"} /--></div>
+				<!-- /wp:group -->
+				<!-- wp:group {"className":"widget","layout":{"type":"constrained"}} -->
+				<div class="wp-block-group widget"><!-- wp:heading {"level":3,"className":"widget-title"} --><h3 class="wp-block-heading widget-title">Recent Posts</h3><!-- /wp:heading --><!-- wp:latest-posts /--></div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:column -->
+		</div>
+		<!-- /wp:columns -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

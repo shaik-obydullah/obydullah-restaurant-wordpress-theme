@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OBYDULLAH_RESTAURANT_VERSION', '1.0.0' );
+define( 'OBYDULLAH_RESTAURANT_VERSION', '1.0.8' );
 
 /**
  * Sets up theme defaults and registers support for WordPress features.

@@ -9,27 +9,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function obydullah_restaurant_register_blocks() {
-	$blocks = array(
-		'obydullah-restaurant/hero'         => 'obydullah_restaurant_render_hero_block',
-		'obydullah-restaurant/chef-special' => 'obydullah_restaurant_render_chef_special_block',
-		'obydullah-restaurant/menu'         => 'obydullah_restaurant_render_menu_block',
-		'obydullah-restaurant/testimonials' => 'obydullah_restaurant_render_testimonials_block',
-		'obydullah-restaurant/reservation'  => 'obydullah_restaurant_render_reservation_block',
-		'obydullah-restaurant/about'        => 'obydullah_restaurant_render_about_block',
-		'obydullah-restaurant/contact'      => 'obydullah_restaurant_render_contact_block',
-		'obydullah-restaurant/footer'       => 'obydullah_restaurant_render_footer_block',
-	);
-
-	foreach ( $blocks as $name => $callback ) {
-		register_block_type( $name, array(
-			'api_version'     => 3,
-			'render_callback' => $callback,
-			'supports'        => array( 'html' => false ),
-		) );
+/**
+ * Render dynamic theme sections via block placeholders.
+ */
+function obydullah_restaurant_render_dynamic_sections( $block_content, $block ) {
+	if ( empty( $block['attrs']['className'] ) ) {
+		return $block_content;
 	}
+	$class = $block['attrs']['className'];
+	$map   = array(
+		'or-dynamic-hero'         => 'obydullah_restaurant_render_hero_block',
+		'or-dynamic-chef-special' => 'obydullah_restaurant_render_chef_special_block',
+		'or-dynamic-menu'         => 'obydullah_restaurant_render_menu_block',
+		'or-dynamic-testimonials' => 'obydullah_restaurant_render_testimonials_block',
+		'or-dynamic-reservation'  => 'obydullah_restaurant_render_reservation_block',
+		'or-dynamic-about'        => 'obydullah_restaurant_render_about_block',
+		'or-dynamic-contact'      => 'obydullah_restaurant_render_contact_block',
+		'or-dynamic-footer'       => 'obydullah_restaurant_render_footer_block',
+	);
+	foreach ( $map as $needle => $callback ) {
+		if ( strpos( $class, $needle ) !== false && function_exists( $callback ) ) {
+			return call_user_func( $callback );
+		}
+	}
+	return $block_content;
 }
-add_action( 'init', 'obydullah_restaurant_register_blocks' );
+add_filter( 'render_block', 'obydullah_restaurant_render_dynamic_sections', 10, 2 );
 
 function obydullah_restaurant_render_hero_block() {
 	$or_has_core    = obydullah_restaurant_has_core();

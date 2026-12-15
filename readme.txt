@@ -1,9 +1,9 @@
 === Obydullah Restaurant ===
 Contributors: obydullah
 Requires at least: 6.5
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.8
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: food-and-drink, blog, custom-logo, custom-menu, featured-images, footer-widgets, threaded-comments, translation-ready, one-column, two-columns, wide-blocks
@@ -45,6 +45,9 @@ The theme works on its own for standard posts and pages. For restaurant-specific
 Install and activate the Obydullah Restaurant Core plugin. A "Restaurant Theme Core" menu will appear in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.8 =
+* Updated for WordPress 7.2 compatibility and FSE structure.
 
 = 1.0.0 =
 * Initial release.
